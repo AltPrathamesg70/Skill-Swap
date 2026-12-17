@@ -29,7 +29,7 @@ export function Landing() {
           </p>
           <div className="row">
             <Link className="btn primary" to={user ? '/discover' : '/register'}>Find a swap</Link>
-            <Link className="btn ghost" to="/login">Use a demo account</Link>
+            <Link className="btn ghost" to="/login">Sign in</Link>
           </div>
         </div>
         <article className="ticket sample">
@@ -75,6 +75,73 @@ export function Landing() {
           <h3>Meet, then review</h3>
           <p>Accept a request, pick a time, open a chat or a meeting link, and leave a rating when you are done.</p>
         </article>
+      </section>
+      <section className="landing-band" aria-label="SkillSwap platform features">
+        <div>
+          <p className="eyebrow">More than a match list</p>
+          <h2>Everything students need to turn a skill swap into real progress.</h2>
+          <p className="lede">SkillSwap helps students discover the right people, agree on a time, stay in touch, and build a record of what they have learned.</p>
+        </div>
+        <div className="feature-list">
+          <article>
+            <span className="feature-icon">↗</span>
+            <div><h3>Personalised discovery</h3><p>Find students by skill, level, shared free time, college, and review history.</p></div>
+          </article>
+          <article>
+            <span className="feature-icon">▣</span>
+            <div><h3>Swap planning</h3><p>Send requests, accept or decline them, choose a duration, and keep sessions on a calendar.</p></div>
+          </article>
+          <article>
+            <span className="feature-icon">◌</span>
+            <div><h3>Campus chat</h3><p>Message your exchange partner in real time before and after a session.</p></div>
+          </article>
+          <article>
+            <span className="feature-icon">★</span>
+            <div><h3>Learning record</h3><p>Track completed sessions, earned badges, ratings, and the skills you have taught or learned.</p></div>
+          </article>
+        </div>
+      </section>
+      <section className="skill-showcase">
+        <div className="showcase-copy">
+          <p className="eyebrow">A place for practical learning</p>
+          <h2>Build the skills that matter outside the classroom.</h2>
+          <p>From technical skills to creative confidence, exchanges can be shaped around what each student needs next.</p>
+          <Link className="text-link" to={user ? '/discover' : '/register'}>Create your exchange profile</Link>
+        </div>
+        <div className="skill-cloud" aria-label="Example skills on SkillSwap">
+          <span className="skill-chip pine">React</span>
+          <span className="skill-chip gold">Graphic Design</span>
+          <span className="skill-chip clay">Spoken English</span>
+          <span className="skill-chip ink">Video Editing</span>
+          <span className="skill-chip mint">Mathematics</span>
+          <span className="skill-chip cream">Data Structures</span>
+          <span className="skill-chip blue">Figma</span>
+          <span className="skill-chip pine">Python</span>
+        </div>
+      </section>
+      <section className="trust-grid">
+        <article>
+          <p className="eyebrow">Made for campus</p>
+          <h3>Learning with people you can meet.</h3>
+          <p>College information and availability help students find exchanges that fit into actual campus life.</p>
+        </article>
+        <article>
+          <p className="eyebrow">Built with trust</p>
+          <h3>Reviews and reporting keep exchanges accountable.</h3>
+          <p>Students can leave feedback after sessions and report spam, fake accounts, harassment, or no-shows.</p>
+        </article>
+        <article>
+          <p className="eyebrow">Progress you can see</p>
+          <h3>Every completed swap adds to your learning story.</h3>
+          <p>Your dashboard keeps skills, completed sessions, hours, badges, and recent feedback in one place.</p>
+        </article>
+      </section>
+      <section className="landing-cta">
+        <div>
+          <p className="eyebrow">Start with what you know</p>
+          <h2>One useful skill can open the door to your next one.</h2>
+        </div>
+        <Link className="btn primary" to={user ? '/discover' : '/register'}>{user ? 'Explore matches' : 'Join SkillSwap'}</Link>
       </section>
     </div>
   );

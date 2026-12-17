@@ -13,6 +13,7 @@ export function AuthPage({ mode }) {
   const [catalog, setCatalog] = useState(['React', 'Graphic Design', 'Spoken English', 'Mathematics']);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
   const [form, setForm] = useState({
     name: '',
     email: '',
@@ -56,18 +57,6 @@ export function AuthPage({ mode }) {
     }
   }
 
-  async function demo(email) {
-    setBusy(true);
-    setError('');
-    try {
-      await login(email, email.startsWith('admin') ? 'Admin@123' : 'Student@123');
-      navigate(email.startsWith('admin') ? '/admin' : '/discover');
-    } catch (err) {
-      setError(err.message);
-      setBusy(false);
-    }
-  }
-
   return (
     <div className="auth-screen">
       <div className="auth-card">
@@ -76,10 +65,10 @@ export function AuthPage({ mode }) {
           <strong>SkillSwap</strong>
         </Link>
         <h1>{isRegister ? 'Create your campus profile' : 'Welcome back'}</h1>
-        <p className="muted">
+        <p className="auth-intro">
           {isRegister
             ? 'Add at least one skill you can teach or want to learn. You can edit the rest later.'
-            : 'Demo students share the password Student@123. Admin is Admin@123.'}
+            : 'Sign in to find skill swaps, manage your sessions, and keep learning with your campus community.'}
         </p>
         <form className="stack" onSubmit={submit}>
           {isRegister ? (
@@ -88,10 +77,15 @@ export function AuthPage({ mode }) {
             </label>
           ) : null}
           <label className="field">Email
-            <input type="email" value={form.email} onChange={(event) => setField('email', event.target.value)} required />
+            <input type="email" value={form.email} autoComplete="email" placeholder="you@college.edu" onChange={(event) => setField('email', event.target.value)} required />
           </label>
           <label className="field">Password
-            <input type="password" value={form.password} minLength={8} onChange={(event) => setField('password', event.target.value)} required />
+            <span className="password-field">
+              <input type={showPassword ? 'text' : 'password'} value={form.password} minLength={8} autoComplete={isRegister ? 'new-password' : 'current-password'} placeholder={isRegister ? 'At least 8 characters' : 'Enter your password'} onChange={(event) => setField('password', event.target.value)} required />
+              <button type="button" className="password-toggle" onClick={() => setShowPassword((visible) => !visible)}>
+                {showPassword ? 'Hide' : 'Show'}
+              </button>
+            </span>
           </label>
           {isRegister ? (
             <>
@@ -118,12 +112,7 @@ export function AuthPage({ mode }) {
                 <SkillFields skills={form.wantToLearn} catalog={catalog} onChange={(wantToLearn) => setField('wantToLearn', wantToLearn)} />
               </fieldset>
             </>
-          ) : (
-            <div className="row wrap">
-              <button type="button" className="btn ghost" disabled={busy} onClick={() => demo('ananya@skillswap.campus')}>Enter as Ananya</button>
-              <button type="button" className="btn ghost" disabled={busy} onClick={() => demo('admin@skillswap.campus')}>Enter as admin</button>
-            </div>
-          )}
+          ) : null}
           {error ? <p className="error">{error}</p> : null}
           <button className="btn primary" type="submit" disabled={busy}>{busy ? 'Please wait…' : isRegister ? 'Create profile' : 'Sign in'}</button>
         </form>

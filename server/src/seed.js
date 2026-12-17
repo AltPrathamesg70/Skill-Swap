@@ -299,12 +299,74 @@ export async function seed() {
     senderId: ananya._id,
     body: 'Deal. Next time I will bring the React version so you can see where the layout broke.',
   });
+  await postMessage({
+    conversationId: pair._id,
+    senderId: rohan._id,
+    body: 'Perfect. I saved a few type and spacing references too. Your navigation is already much clearer.',
+  });
 
   const upcomingChat = await openConversation(ananya._id, priya._id, videoSwap._id);
   await postMessage({
     conversationId: upcomingChat._id,
     senderId: priya._id,
     body: 'Wednesday works. Export the recap clips before we meet and I will show you a rough cut.',
+  });
+  await postMessage({
+    conversationId: upcomingChat._id,
+    senderId: ananya._id,
+    body: 'Done. I have the interview, stage, and crowd clips in one folder. See you at 5.',
+  });
+  await postMessage({
+    conversationId: upcomingChat._id,
+    senderId: priya._id,
+    body: 'Nice. We can make the first 10 seconds stronger with a quick caption sequence.',
+  });
+
+  // Extra seeded threads make the Campus chat screen presentation-ready for Ananya's demo account.
+  const saraChat = await openConversation(ananya._id, sara._id);
+  await postMessage({
+    conversationId: saraChat._id,
+    senderId: sara._id,
+    body: 'Your profile already has a good story. Want a quick UI review before you build the next screen?',
+  });
+  await postMessage({
+    conversationId: saraChat._id,
+    senderId: ananya._id,
+    body: 'Yes please. I am starting the discover page and I keep adding too many controls.',
+  });
+  await postMessage({
+    conversationId: saraChat._id,
+    senderId: sara._id,
+    body: 'Bring the wireframe. We can simplify the hierarchy and keep the filters easy to scan.',
+  });
+
+  const kabirChat = await openConversation(ananya._id, kabir._id);
+  await postMessage({
+    conversationId: kabirChat._id,
+    senderId: ananya._id,
+    body: 'Hi Kabir, I saw that you teach data structures. Are you free for a graph practice session this week?',
+  });
+  await postMessage({
+    conversationId: kabirChat._id,
+    senderId: kabir._id,
+    body: 'Friday after 4 works for me. Send one problem you want to solve and we can work through it together.',
+  });
+
+  const meeraChat = await openConversation(ananya._id, meera._id);
+  await postMessage({
+    conversationId: meeraChat._id,
+    senderId: meera._id,
+    body: 'Your project pitch has a clear structure. I can help you make the opening sound more confident.',
+  });
+  await postMessage({
+    conversationId: meeraChat._id,
+    senderId: ananya._id,
+    body: 'That would help a lot. I have a demo next month and I tend to rush the first minute.',
+  });
+  await postMessage({
+    conversationId: meeraChat._id,
+    senderId: meera._id,
+    body: 'Let us do a short rehearsal first. We can record the opening and check the pace together.',
   });
 
   await Report.create({

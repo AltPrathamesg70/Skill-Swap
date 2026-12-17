@@ -79,10 +79,9 @@ router.post('/', asyncRoute(async (req, res) => {
   });
   if (duplicate) throw httpError(409, 'You already have an open swap with these skills');
 
-  const proposedTimes = (Array.isArray(req.body.proposedTimes) ? req.body.proposedTimes : [])
-    .slice(0, 3)
-    .map((value) => new Date(value))
-    .filter((date) => !Number.isNaN(date.getTime()));
+  const rawProposedTimes = Array.isArray(req.body.proposedTimes) ? req.body.proposedTimes : [];
+  if (rawProposedTimes.length > 3) throw httpError(400, 'Suggest up to three times');
+  const proposedTimes = rawProposedTimes.map((value) => assertScheduleTime(value));
 
   const exchange = await Exchange.create({
     requester: req.user._id,

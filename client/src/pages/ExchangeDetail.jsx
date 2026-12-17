@@ -64,6 +64,14 @@ export function ExchangeDetail() {
     }
   }
 
+  function acceptSuggestedTime(time) {
+    act('/accept', {
+      scheduledAt: new Date(time).toISOString(),
+      durationMin: Number(duration),
+      meetingLink: link,
+    });
+  }
+
   return (
     <div className="page">
       <header className="page-head">
@@ -87,6 +95,14 @@ export function ExchangeDetail() {
           <div><span className="kicker">You learn</span><strong>{youLearn || '—'}</strong></div>
         </div>
         {exchange.note ? <blockquote>{exchange.note}</blockquote> : null}
+        {exchange.status === 'pending' && exchange.proposedTimes?.length ? (
+          <div className="proposed-time-summary">
+            <span className="kicker">Suggested times</span>
+            <div className="suggested-times">
+              {exchange.proposedTimes.map((time) => <span className="time-chip" key={time}>{formatWhen(time)}</span>)}
+            </div>
+          </div>
+        ) : null}
         {exchange.scheduledAt ? <p><strong>{formatWhen(exchange.scheduledAt)}</strong> · {exchange.durationMin} min</p> : null}
         {exchange.meetingLink ? <p><a href={exchange.meetingLink} target="_blank" rel="noreferrer">Open meeting link</a></p> : null}
         <div className="row wrap">
@@ -98,9 +114,13 @@ export function ExchangeDetail() {
         <section className="panel stack">
           <h2>Respond</h2>
           {exchange.proposedTimes?.length ? (
-            <div className="row wrap">
+            <div className="suggestion-actions">
+              <p className="muted">Accept one of the suggested times, or choose a different time below.</p>
               {exchange.proposedTimes.map((time) => (
-                <button type="button" className="btn ghost" key={time} onClick={() => setWhen(toLocalInput(time))}>{formatWhen(time)}</button>
+                <div className="suggestion-action" key={time}>
+                  <strong>{formatWhen(time)}</strong>
+                  <button type="button" className="btn primary" disabled={busy} onClick={() => acceptSuggestedTime(time)}>Accept this time</button>
+                </div>
               ))}
             </div>
           ) : null}
@@ -161,7 +181,7 @@ function ScheduleFields({ when, setWhen, duration, setDuration, link, setLink })
   return (
     <div className="split">
       <label className="field">When
-        <input type="datetime-local" value={when} onChange={(event) => setWhen(event.target.value)} required />
+        <input type="datetime-local" value={when} min={toLocalInput(new Date())} onChange={(event) => setWhen(event.target.value)} required />
       </label>
       <label className="field">Duration
         <select value={duration} onChange={(event) => setDuration(event.target.value)}>

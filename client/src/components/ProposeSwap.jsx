@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { api } from '../api.js';
 import { useAuth } from '../context/AuthContext.jsx';
-import { titleLevel, toLocalInput } from '../format.js';
+import { formatWhen, titleLevel, toLocalInput } from '../format.js';
 import { Modal } from './ui.jsx';
 
 export function ProposeSwap({ student, initialOffer = '', initialRequest = '', onClose }) {
@@ -14,6 +14,7 @@ export function ProposeSwap({ student, initialOffer = '', initialRequest = '', o
   const [requestSkill, setRequestSkill] = useState(initialRequest || learnOptions[0]?.name || '');
   const [note, setNote] = useState('');
   const [when, setWhen] = useState('');
+  const [suggestedTimes, setSuggestedTimes] = useState([]);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
 
@@ -29,7 +30,7 @@ export function ProposeSwap({ student, initialOffer = '', initialRequest = '', o
           offerSkill: offerSkill || undefined,
           requestSkill: requestSkill || undefined,
           note,
-          proposedTimes: when ? [new Date(when).toISOString()] : [],
+          proposedTimes: suggestedTimes,
         },
       });
       onClose();
@@ -38,6 +39,27 @@ export function ProposeSwap({ student, initialOffer = '', initialRequest = '', o
       setError(err.message);
       setBusy(false);
     }
+  }
+
+  function addSuggestedTime() {
+    const value = new Date(when);
+    if (!when || Number.isNaN(value.getTime())) {
+      setError('Choose a valid date and time first');
+      return;
+    }
+    if (value.getTime() <= Date.now()) {
+      setError('Suggested times must be in the future');
+      return;
+    }
+    const iso = value.toISOString();
+    if (suggestedTimes.includes(iso)) return;
+    if (suggestedTimes.length >= 3) {
+      setError('You can suggest up to three times');
+      return;
+    }
+    setError('');
+    setSuggestedTimes((current) => [...current, iso].sort());
+    setWhen('');
   }
 
   return (
@@ -62,10 +84,23 @@ export function ProposeSwap({ student, initialOffer = '', initialRequest = '', o
             ))}
           </select>
         </label>
-        <label className="field">
-          Suggested time
-          <input type="datetime-local" value={when} min={toLocalInput(new Date())} onChange={(event) => setWhen(event.target.value)} />
-        </label>
+        <div className="field">
+          <span>Suggest times <small className="muted">Optional, up to three</small></span>
+          <div className="time-suggestion-input">
+            <input type="datetime-local" value={when} min={toLocalInput(new Date())} onChange={(event) => setWhen(event.target.value)} />
+            <button type="button" className="btn ghost" onClick={addSuggestedTime}>Add time</button>
+          </div>
+          {suggestedTimes.length ? (
+            <div className="suggested-times">
+              {suggestedTimes.map((time) => (
+                <span className="time-chip" key={time}>
+                  {formatWhen(time)}
+                  <button type="button" aria-label={`Remove ${formatWhen(time)}`} onClick={() => setSuggestedTimes((current) => current.filter((item) => item !== time))}>×</button>
+                </span>
+              ))}
+            </div>
+          ) : <small className="muted">The other student can accept one of these times or choose another.</small>}
+        </div>
         <label className="field">
           Note
           <textarea rows={3} value={note} maxLength={500} onChange={(event) => setNote(event.target.value)} placeholder="What should the hour cover?" />
